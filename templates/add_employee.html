@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add New Employee</h2>
+<form method="POST">
+    Name: <input type="text" name="name" required><br>
+    Dept: <input type="text" name="department" required><br>
+    Salary: <input type="number" name="salary" required><br>
+    Hire Date: <input type="date" name="hire_date" required><br>
+    Office: 
+    <select name="office_id">
+        <option value="">None</option>
+        {% for office in offices %}
+        <option value="{{ office.id }}">Room {{ office.room_number }}</option>
+        {% endfor %}
+    </select><br>
+    <button type="submit">Save Employee</button>
+</form>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Employee Directory</h2>
+
+<div style="margin-bottom: 15px;">
+    <strong>Sort by:</strong> 
+    <a href="{{ url_for('employee.list_employees', sort='seniority') }}">Seniority (Longest to Shortest)</a> |
+    <a href="{{ url_for('employee.list_employees') }}">Default</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Hire Date</th>
+            <th>Office ID</th>
+            <th>Office Floor</th>
+            <th>Room Number</th>
+            <th>Seniority (Years)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.hire_date }}</td>
+            
+            {# Office Details Logic (Requirement 3.2) #}
+            {% if emp.office %}
+                <td>{{ emp.office.id }}</td>
+                <td>{{ emp.office.floor }}</td>
+                <td>{{ emp.office.room_number }}</td>
+            {% else %}
+                <td colspan="3" style="text-align: center; color: #888;"><em>Unassigned</em></td>
+            {% endif %}
+            
+            <td>{{ emp.seniority }}</td>
+            <td>
+                <a href="{{ url_for('employee.edit_employee', id=emp.id) }}">Edit</a> | 
+                <form action="{{ url_for('employee.delete_employee', id=emp.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" style="color: red; cursor: pointer; background:none; border:none; padding:0; font: inherit; text-decoration: underline;">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('employee.add_employee') }}" class="button">+ Add New Employee</a>
+</div>
+{% endblock %}

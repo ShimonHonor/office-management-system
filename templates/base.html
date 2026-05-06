@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Office Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav style="background: #333; padding: 1rem; color: white;">
+        <a href="{{ url_for('office.list_offices') }}" style="color: white; margin-right: 15px;">Offices Dashboard</a>
+        <a href="{{ url_for('employee.list_employees') }}" style="color: white; margin-right: 15px;">Employee List</a>
+        <a href="{{ url_for('office.add_office') }}" style="color: white; margin-right: 15px;">+ Add Office</a>
+        <a href="{{ url_for('employee.add_employee') }}" style="color: white;">+ Add Employee</a>
+    </nav>
+
+    <main style="padding: 20px;">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

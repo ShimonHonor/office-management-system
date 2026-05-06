@@ -1,0 +1,9 @@
+/Project_Name
+│
+├── app.py                # Flask entry point
+├── models.py             # SQLite database schemas
+├── /controllers          # Route handlers
+├── /services             # Business logic (filtering, capacity checks)
+├── /templates            # HTML files (Dashboard, Add Employee, etc.)
+├── /static               # CSS files
+└── instance/             # Where your SQLite .db file will live

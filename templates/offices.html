@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Offices Management</h2>
+
+<div style="margin-bottom: 15px;">
+    <strong>Filter:</strong>
+    <a href="{{ url_for('office.list_offices') }}">All</a> |
+    <a href="{{ url_for('office.list_offices', filter='empty') }}">Empty</a> |
+    <a href="{{ url_for('office.list_offices', filter='available') }}">Available Spots</a> |
+    <a href="{{ url_for('office.list_offices', filter='over_capacity') }}">Over Capacity</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Floor</th>
+            <th>Room Number</th>
+            <th>Max Capacity</th>
+            <th>Current Workers</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for office in offices %}
+        {# Requirement 4.7: Highlighting over-capacity offices in red #}
+        <tr class="{{ 'over-capacity' if office.over_capacity else '' }}">
+            <td>{{ office.id }}</td>
+            <td>{{ office.floor }}</td>
+            <td>
+                {# Requirement 3.4: Link to view employees in this specific office #}
+                <a href="{{ url_for('office.office_employees', id=office.id) }}" title="View employees in this office">
+                    Room {{ office.room_number }}
+                </a>
+            </td>
+            <td>{{ office.capacity }}</td>
+            <td>{{ office.current_count }}</td>
+            <td>
+                {# Requirement 3.3: Edit and Delete #}
+                <a href="{{ url_for('office.edit_office', id=office.id) }}">Edit</a> | 
+                
+                <form action="{{ url_for('office.delete_office', id=office.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" style="color: red; cursor: pointer; background:none; border:none; padding:0; font: inherit; text-decoration: underline;">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('office.add_office') }}" class="button">+ Add New Office</a>
+</div>
+{% endblock %}

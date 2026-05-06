@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Employee: {{ employee.name }}</h2>
+
+<form method="POST">
+    <div style="margin-bottom: 10px;">
+        <label>Full Name:</label><br>
+        <input type="text" name="name" value="{{ employee.name }}" required>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Department:</label><br>
+        <input type="text" name="department" value="{{ employee.department }}" required>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Salary:</label><br>
+        <input type="number" name="salary" value="{{ employee.salary }}" required>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Hire Date:</label><br>
+        <input type="date" name="hire_date" value="{{ employee.hire_date }}" required>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Office Assignment:</label><br>
+        <select name="office_id">
+            <option value="">Unassigned</option>
+            {% for office in offices %}
+            <option value="{{ office.id }}" {{ 'selected' if employee.office_id == office.id else '' }}>
+                Room {{ office.room_number }} (Floor {{ office.floor }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button type="submit">Update Employee</button>
+        <a href="{{ url_for('employee.list_employees') }}" style="margin-left: 10px;">Cancel</a>
+    </div>
+</form>
+{% endblock %}

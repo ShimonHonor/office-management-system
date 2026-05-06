@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Office: Room {{ office.room_number }}</h2>
+
+<form method="POST">
+    <div style="margin-bottom: 15px;">
+        <label>Floor:</label><br>
+        <input type="number" name="floor" value="{{ office.floor }}" required>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Room Number:</label><br>
+        <input type="number" name="room_number" value="{{ office.room_number }}" required>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Max Capacity:</label><br>
+        <input type="number" name="capacity" value="{{ office.capacity }}" required>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button type="submit">Update Office</button>
+        <a href="{{ url_for('office.list_offices') }}" style="margin-left: 10px;">Cancel</a>
+    </div>
+</form>
+{% endblock %}
